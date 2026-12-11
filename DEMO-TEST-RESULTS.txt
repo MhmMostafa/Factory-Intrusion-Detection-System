@@ -1,0 +1,20 @@
+FACTORY INTRUSION DETECTION SYSTEM - DEMO TEST RESULTS
+=====================================================
+Test type: Browser smoke test using Chromium and locally embedded project assets.
+Test environment: Desktop browser viewport 1600 x 1080; Africa/Cairo timezone.
+
+PASSED CHECKS
+1. Application title and initial load.
+2. Security Officer demo sign-in and Dashboard navigation.
+3. Local sample MP4 feed loaded successfully (960 x 540, 12 seconds).
+4. Manual "Simulate test intrusion" action created a demonstration incident.
+5. Incident Management displayed the new incident.
+6. Incident Details modal opened successfully.
+7. System Administrator opened Cameras & Restricted Zones.
+8. System Administrator opened User Management.
+9. Factory Manager opened Security Reports.
+
+JavaScript page errors during the smoke test: 0.
+
+NOTE
+This is a front-end interaction smoke test, not a security, load, network, AI accuracy or production-integration test. The application contains no AI model, backend or database server.

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Factory Intrusion Detection System — frontend demonstration." />
+  <title>Factory Intrusion Detection System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Demo sign-in screen -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-visual">
+      <div class="login-grid"></div>
+      <div class="login-brand"><span class="brand-mark">F<span>+</span></span><span>FACTORY <span class="brand-light">INTRUSION DETECTION</span></span></div>
+      <div class="login-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> FACILITY SECURITY PLATFORM</div>
+        <h1>See the risk.<br /><span>Secure the floor.</span></h1>
+        <p>Centralized camera monitoring, restricted-zone awareness, and incident management for safer factory operations.</p>
+      </div>
+      <div class="login-visual-footer"><span>FACTORY INTRUSION DETECTION SYSTEM</span><span>DEMO ENVIRONMENT · 2026</span></div>
+    </div>
+    <div class="login-panel">
+      <div class="login-panel-inner">
+        <div class="mobile-brand"><span class="brand-mark">F<span>+</span></span> FACTORY INTRUSION DETECTION</div>
+        <div class="login-heading"><div class="eyebrow">WELCOME BACK</div><h2>Sign in to your workspace</h2><p>Use one of the demo accounts to explore the system.</p></div>
+        <form id="loginForm" autocomplete="off">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" value="security@factory.demo" required />
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input id="loginPassword" type="password" value="Demo123" required autocomplete="current-password" />
+            <button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false" aria-controls="loginPassword" title="Show password">
+              <svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <button class="btn btn-primary login-submit" type="submit">Sign in <span>→</span></button>
+          <div class="login-error" id="loginError" role="alert"></div>
+        </form>
+        <div class="demo-accounts">
+          <div class="demo-title">QUICK DEMO ACCESS <span>SELECT A ROLE</span></div>
+          <button class="demo-account" data-email="security@factory.demo"><span class="demo-avatar avatar-blue">SO</span><span><b>Security Officer</b><small>Monitor cameras & incidents</small></span><span class="demo-arrow">↗</span></button>
+          <button class="demo-account" data-email="admin@factory.demo"><span class="demo-avatar avatar-purple">AD</span><span><b>System Administrator</b><small>Manage system configuration</small></span><span class="demo-arrow">↗</span></button>
+          <button class="demo-account" data-email="manager@factory.demo"><span class="demo-avatar avatar-green">FM</span><span><b>Factory Manager</b><small>Review security reports</small></span><span class="demo-arrow">↗</span></button>
+        </div>
+        <p class="login-disclaimer">Demonstration interface only. Accounts and data are stored locally in this browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main application -->
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><span class="brand-mark">F<span>+</span></span><span>FACTORY <span class="brand-light">INTRUSION</span><small>DETECTION SYSTEM</small></span></div>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-list" id="mainNav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-item" data-page="monitoring"><span class="nav-icon">▣</span>Live Monitoring<span class="nav-count" id="navCameraCount">04</span></button>
+        <button class="nav-item" data-page="incidents"><span class="nav-icon">◈</span>Incidents<span class="nav-alert" id="navIncidentCount">3</span></button>
+        <div class="nav-divider"></div>
+        <div class="sidebar-label admin-label">SYSTEM</div>
+        <button class="nav-item admin-only" data-page="management"><span class="nav-icon">⌘</span>Cameras & Zones</button>
+        <button class="nav-item admin-only" data-page="users"><span class="nav-icon">♙</span>User Management</button>
+        <button class="nav-item manager-only" data-page="reports"><span class="nav-icon">▤</span>Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-status"><span class="status-led"></span><span><b>System operational</b><small>All services responding</small></span></div>
+        <button class="profile-button" id="profileButton"><span class="profile-avatar" id="profileInitials">SO</span><span class="profile-meta"><b id="profileName">Security Officer</b><small id="profileRole">SECURITY TEAM</small></span><span class="profile-more">···</span></button>
+        <button class="logout-button" id="logoutButton">↪ <span>Sign out</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left"><button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button><div class="breadcrumb">WORKSPACE <span>/</span> <b id="breadcrumbPage">DASHBOARD</b></div></div>
+        <div class="topbar-right"><div class="topbar-date" id="topbarDate"></div><div class="topbar-divider"></div><div class="user-chip"><span class="online-indicator"></span><span id="topbarRole">SECURITY OFFICER</span></div><button class="topbar-bell" id="alertsButton" aria-label="Show notifications">♧<i></i></button></div>
+      </header>
+      <div class="content-wrap" id="pageContent" aria-live="polite"></div>
+      <footer class="app-footer"><span>FACTORY INTRUSION DETECTION SYSTEM</span><span>FRONTEND DEMONSTRATION · NOT CONNECTED TO LIVE FACTORY CAMERAS</span></footer>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div></div>
+  <script src="script.js"></script>
+</body>
+</html>

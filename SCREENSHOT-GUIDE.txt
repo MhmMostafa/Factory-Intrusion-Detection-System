@@ -1,0 +1,16 @@
+SCREENSHOTS - DOCUMENTATION SECTION 5.3
+========================================
+
+The final DAI311 documentation PDF contains eight separate screenshots captured from the running front-end application in a Chromium browser. The matching PNG files are included in this folder's screenshots/ directory.
+
+Figure list:
+1. 01-login.png - Login screen and demo role entry.
+2. 02-dashboard.png - Dashboard with sample camera and incident summaries.
+3. 03-live-monitoring.png - Live Monitoring with an illustrative local animated feed and restricted-zone layout.
+4. 04-incident-management.png - Incident table, filter controls and test event workflow.
+5. 05-incident-details.png - Incident detail modal with sample evidence preview and review actions.
+6. 06-cameras-zones.png - Camera administration, manual connection state and restricted-zone configuration.
+7. 07-user-management.png - Demo user list and role assignments.
+8. 08-security-reports.png - Reports, charts and CSV export control.
+
+All screenshots show the front-end prototype as it runs. The video feed, user records and incident data are demonstration content. The test-event marker is manually simulated and must not be described as an AI-detected intrusion or as real factory footage.

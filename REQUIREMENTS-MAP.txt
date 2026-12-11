@@ -1,0 +1,52 @@
+DOCUMENTATION-TO-FRONTEND REQUIREMENTS MAP
+==========================================
+Source: Factory Intrusion Detection System — DAI 311 project documentation.
+
+BR-01 — Monitor factory areas using connected surveillance cameras.
+UI: Live Monitoring page; camera selection and feed display.
+Demo limitation: local sample clips are used. No physical camera is connected.
+
+BR-02 — Use AI to detect people entering restricted areas.
+UI: The bundled footage is illustrative only. A temporary, clearly labelled test marker appears over the selected camera view only after the user manually triggers the demo action.
+Demo limitation: No AI model, inference process, person tracking, or automatic detection is implemented in this frontend-only version.
+
+BR-03 — Identify unauthorized access using predefined restricted zones.
+UI: Restricted Zones section; each zone has a name, associated camera, risk level, and access note.
+Demo limitation: Zone configuration is stored in browser local storage; the frontend does not analyze video against zone coordinates.
+
+BR-04 — Send real-time alerts to security personnel when intrusion is detected.
+UI: Simulate test intrusion action creates a new incident, displays an in-app toast, and briefly shows a clearly labelled test marker over the selected feed.
+Demo limitation: This is a manual demo action, not automatic AI detection or an external real-time notification service.
+
+BR-05 — Record intrusion events with date, time, and camera location.
+UI: Incidents table and Incident Details modal record incident ID, camera, location, zone, date/time, severity, status and description.
+Demo limitation: Records are stored in local storage on the current browser/device.
+
+BR-06 — Allow security personnel to view detected incidents and review recorded evidence.
+UI: Security Officer can open Incidents, review details, view the associated sample video, acknowledge an event, start a review, and resolve it.
+Demo limitation: Evidence uses bundled synthetic footage, not a recorded incident from a real camera.
+
+BR-07 — Allow administrators to manage cameras and configure restricted areas.
+UI: System Administrator → Cameras & Zones; add/edit cameras, simulate connection status changes, and add/edit/delete restricted zones.
+Demo limitation: Camera settings are demonstration records; no CCTV protocol connection is created.
+
+BR-08 — Provide reports about detected intrusion events.
+UI: Factory Manager → Reports; date-range selection, incident totals, resolution rate, severity distribution, per-camera counts, and CSV export.
+Demo limitation: Reports are calculated from demonstration records stored in this browser.
+
+BR-09 — Provide secure access for authorized users.
+UI: Demo sign-in with Security Officer, System Administrator, and Factory Manager roles; navigation is role-based.
+Demo limitation: No backend authentication, password hashing, session security, or server-side authorization. Do not present this as production-secure login.
+
+BR-10 — Monitor camera connectivity and report camera failures.
+UI: Dashboard camera status; administrator can simulate Offline / Online changes; connection changes appear in System Activity and Camera Connectivity Events.
+Demo limitation: Status is changed manually for demonstration. The frontend does not perform network health checks on real cameras.
+
+RELATED DOCUMENTED USE CASES REPRESENTED
+- Security Officer: monitor camera feeds, receive / acknowledge alerts, review incidents and evidence.
+- System Administrator: manage users, cameras, and restricted zones.
+- Factory Manager: generate and view security reports.
+- Surveillance Cameras: represented by local sample video feeds and simulated connectivity status.
+
+PRESENTATION NOTE
+Explain that this deliverable is the frontend prototype/demo. The documented full system would still need backend services, persistent database storage, real camera integration, AI inference, and production authentication to become a deployable factory security system.
